@@ -1,0 +1,48 @@
+# Programs whose fullscreen window hides the overlay (process name without .exe).
+# Games are not listed, so the overlay stays on top of them.
+
+# Browsers
+chrome
+msedge
+firefox
+brave
+opera
+vivaldi
+chromium
+arc
+zen
+librewolf
+waterfox
+
+# Players
+vlc
+mpv
+mpvnet
+mpc-hc
+mpc-hc64
+mpc-be
+mpc-be64
+PotPlayer
+PotPlayer64
+PotPlayerMini
+PotPlayerMini64
+smplayer
+KMPlayer
+KMPlayer64
+GOM
+GOM64
+wmplayer
+Microsoft.Media.Player
+Video.UI
+Microsoft.Photos
+Photos
+
+# Streaming apps
+stremio
+stremio-shell-ng
+Plex
+Plex HTPC
+kodi
+JellyfinMediaPlayer
+Netflix
+PrimeVideo

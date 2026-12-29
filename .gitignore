@@ -18,3 +18,6 @@ Thumbs.db
 
 # Logs
 *.log
+
+# VideoGuard is built from source
+@Resources/VideoGuard.exe
