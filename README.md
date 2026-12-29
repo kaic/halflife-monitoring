@@ -4,8 +4,7 @@
   <img src="docs/desktop.png" alt="HalfLife Monitoring" width="420"/>
 </p>
 <p align="center">
-  <img src="docs/overlay.png" alt="Overlay Example 1" width="360"/>
-  <img src="docs/overlay_2.png" alt="Overlay Example 2" width="360"/>
+  <img src="docs/overlay.png" alt="Overlay" width="420"/>
 </p>
 
 Need the Portuguese version? Read the [README em português](docs/README.pt-BR.md).
@@ -22,10 +21,11 @@ Minimal hardware monitoring Half-Life style overlay theme for [Rainmeter](https:
 ## Features
 
 - **CPU**: Usage %
-- **GPU**: Usage % + Temperature °C *(NVIDIA/AMD/Intel)*
-- **RAM**: Usage in GB
-- **Disk**: Read/Write activity in MB/s
-- **Network**: Download/Upload in MB/s
+- **GPU**: Usage % *(NVIDIA/AMD/Intel)*
+- **RAM**: Usage %
+- **Disk**: Read/Write activity %
+- **Network**: Download/Upload %
+- **Video aware**: Hides while a video is fullscreen, stays visible over games
 
 > **Note**: FPS monitoring is not included as it requires hooking into game rendering engines (DirectX/Vulkan), which needs external tools like MSI Afterburner/RivaTuner. For FPS overlay, use those tools alongside this skin.
 
@@ -56,7 +56,7 @@ Minimal hardware monitoring Half-Life style overlay theme for [Rainmeter](https:
 1. **Download** the latest `.rmskin` file *and* the `TempBridge.exe` + `install.bat` assets from the [Releases Page](https://github.com/kaic/halflife-monitoring/releases) (place the `.exe` and `.bat` in the same folder).
 2. **Double-click** the `.rmskin` to install the Rainmeter skin.
 3. **Open** an elevated Command Prompt, navigate to the TempBridge folder, and run `install.bat` (this installs the helper as a hidden Windows service so Rainmeter can read GPU sensors).
-4. **Done!** The overlay will appear in the top-right corner and TempBridge will auto-start at boot.
+4. **Done!** The overlay will appear in the top center and TempBridge will auto-start at boot.
 
 ### Manual Install
 
@@ -94,8 +94,18 @@ Minimal hardware monitoring Half-Life style overlay theme for [Rainmeter](https:
 After installation, you should see:
 
 - TempBridge running (console window or tray icon)
-- Rainmeter overlay in the top-right corner
+- Rainmeter overlay in the top center
 - All metrics updating in real-time
+
+### Reading the strip
+
+- **CPU, GPU, RAM**: usage.
+- **Disk**: `R` and `W` are the share of time the busiest drive spends reading and writing.
+- **Network**: down and up as a share of the link speed. Set `netDownMbps` / `netUpMbps` in the skin to use your plan speed.
+
+`R`, `W` and the arrows dim when there is no activity.
+
+The overlay hides while a video is fullscreen on the same monitor and stays visible over games. This is done by `VideoGuard.exe`, which starts with the skin and closes with it. Edit `@Resources\video-apps.txt` to choose which programs count as video, then restart VideoGuard. Build it with `VideoGuard\build.bat` (no SDK needed) and test it with `VideoGuard\test.bat`.
 
 ### Customization
 
@@ -104,12 +114,12 @@ Edit `HalfLifeMonitoring.ini` to customize:
 ```ini
 [Variables]
 ; Change colors (R,G,B,Alpha)
-textColor=0,255,255,190
-barColor=0,255,255,160
+textColor=0,255,255,210
+dimColor=0,255,255,90
 
-; Change position
-WindowX=(#SCREENAREAWIDTH# - #width# - 20)
-WindowY=40
+; Your connection speed in Mbps (0 = network adapter link speed)
+netDownMbps=0
+netUpMbps=0
 ```
 
 ### Troubleshooting
@@ -120,7 +130,7 @@ WindowY=40
 - Check that `@Resources/hwstats.txt` exists and is being updated
 - Try restarting TempBridge
 
-**Disk always 0 MB/s?**
+**Disk always 0%?**
 
 - Open Command Prompt as Administrator
 - Run: `lodctr /r`
@@ -174,7 +184,9 @@ halflife-monitoring/
 │   └── install.bat          # Startup installer
 ├── HalfLifeMonitoring.ini   # Rainmeter skin
 ├── @Resources/              # Skin resources
-│   └── hwstats.txt          # Sensor data (generated)
+│   ├── hwstats.txt          # Sensor data (generated)
+│   └── video-apps.txt       # Programs that count as video
+├── VideoGuard/              # Hides the overlay on fullscreen video
 ├── scripts/                 # Build automation
 │   └── build-release.bat
 ├── installer/               # Distribution
